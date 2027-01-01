@@ -128,7 +128,8 @@ $('checkin').onsubmit = async (e) => {
     barTouched = false;
     $('note').value = '';
     drawPreviews();
-    say(`You're checked in at ${bar}.`);
+    say(`You're checked in at ${bar}. So, where'd you go to high school?`);
+    celebrate();
   } catch (err) {
     say(`${err.message} Nothing's lost. Tap Check in to try again.`, true);
   }
@@ -152,11 +153,46 @@ function stops() {
   return [...map.values()];
 }
 
+const same = (a, b) => {
+  const [x, y] = [key(a), key(b)].sort((m, n) => m.length - n.length);
+  return x === y || (x.length > 4 && y.startsWith(x));
+};
+const been = (name) => posts.some((p) => same(p.bar, name));
+
+function drawBars() {
+  $('barlist').replaceChildren(...BARS.map((b) => {
+    const visited = been(b.name), dist = Math.abs(b.mi);
+    const here = el('button', { type: 'button', className: 'here', textContent: "We're here" });
+    here.onclick = () => {
+      $('bar').value = b.name; barTouched = true; drawChips();
+      $('checkin').scrollIntoView();
+    };
+    const map = el('a', { textContent: 'Map', target: '_blank', rel: 'noopener',
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name}, ${b.at}, St. Louis, MO`)}` });
+    const acts = el('div', { className: 'acts' }, here, map);
+    if (b.tel) acts.append(el('a', { textContent: 'Call', href: `tel:+1${b.tel.replace(/-/g, '')}` }));
+    const row = el('details', { className: `barrow${visited ? ' been' : ''}${b.mi ? '' : ' start'}` },
+      el('summary', {}, el('b', { textContent: b.name }),
+        el('i', { textContent: visited ? 'Been there' : b.mi ? `${dist} mi` : 'Start' }),
+        el('span', { textContent: b.hours })),
+      el('div', { className: 'more' }, el('p', { textContent: b.about }),
+        el('p', { className: 'fine', textContent: b.at }), acts));
+    row.open = openBars.has(b.name);
+    row.ontoggle = () => openBars[row.open ? 'add' : 'delete'](b.name);
+    return row;
+  }));
+}
+const openBars = new Set();
+
 function drawChips() {
-  const names = stops().map((s) => s.bar).reverse();
+  const names = stops().map((s) => s.bar).reverse().slice(0, 3);
   if (!names.length) names.push("Syberg's");
+  // Fill the rest with the closest listed bars nobody has visited yet.
+  const here = BARS.find((b) => same(b.name, names[0])) || BARS.find((b) => b.mi === 0);
+  names.push(...BARS.filter((b) => !been(b.name) && !names.some((n) => same(n, b.name)))
+    .sort((a, b) => Math.abs(a.mi - here.mi) - Math.abs(b.mi - here.mi)).slice(0, 3).map((b) => b.name));
   if (!barTouched && !busy) $('bar').value = posts.length ? posts.at(-1).bar : names[0];
-  $('chips').replaceChildren(...names.slice(0, 6).map((n) => {
+  $('chips').replaceChildren(...names.map((n) => {
     const b = el('button', { type: 'button', textContent: n });
     b.setAttribute('aria-pressed', key(n) === key($('bar').value));
     b.onclick = () => { $('bar').value = n; barTouched = true; drawChips(); };
@@ -199,14 +235,15 @@ function drawRoute() {
   $('tally').textContent = posts.length
     ? [plural(all.length, 'bar'), plural(posts.length, 'check-in'), plural(shots, 'photo')].join(', ') + ' so far' : '';
   if (!all.length) {
-    $('route').replaceChildren(el('div', { className: 'stop' }, el('h3', { textContent: "1. Syberg's" }),
+    $('route').replaceChildren(el('div', { className: 'stop' }, el('span', { className: 'num', textContent: 1 }), el('h3', { textContent: "Syberg's" }),
       el('p', { className: 'when', textContent: 'The starting line. Be the first to check in.' })));
   } else {
     $('route').replaceChildren(...all.map((s, i) => el('div', { className: 'stop' },
-      el('h3', { textContent: `${i + 1}. ${s.bar}` }),
+      el('span', { className: 'num', textContent: i + 1 }), el('h3', { textContent: s.bar }),
       el('p', { className: 'when', textContent: `Rolled in at ${time(s.posts[0].t)}` }),
       ...[...s.posts].reverse().map(drawPost))).reverse());
   }
+  drawBars();
   drawChips();
 }
 
@@ -226,5 +263,6 @@ $('viewer').onclick = (e) => { if (e.target === $('viewer')) $('viewer').close()
 new IntersectionObserver(([x]) => { $('jump').hidden = x.isIntersecting || x.boundingClientRect.top > 0; }).observe($('checkin'));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(() => { if (!document.hidden) refresh(); }, 20000);
+drawBars();
 drawChips();
 refresh();

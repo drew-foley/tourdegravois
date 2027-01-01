@@ -4,25 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tour de Gravois</title>
-<meta name="description" content="New Year's Day 2027. One street, a lot of bars, starting at Syberg's.">
+<meta name="description" content="New Year's Day 2027. One south city street, a lot of bars, starting at Syberg's.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffd60a">
+<meta name="theme-color" content="#101a3c">
 <meta property="og:title" content="Tour de Gravois">
 <meta property="og:description" content="New Year's Day 2027. One street, a lot of bars. Check in and add your photos.">
+<meta property="og:image" content="https://tourdegravois.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Tilt+Neon&family=Tilt+Warp&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <h1>Tour de <span>Gravois</span></h1>
-    <p>New Year's Day 2027. We start at Syberg's and see where the street takes us.</p>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <svg class="arch" viewBox="0 0 640 640" aria-hidden="true"><defs><linearGradient id="steel" x1="0" x2="1" y1="0" y2=".35"><stop offset="0" stop-color="#8b9cc4"/><stop offset=".45" stop-color="#eef3ff"/><stop offset=".6" stop-color="#a9b7d8"/><stop offset="1" stop-color="#5d6d98"/></linearGradient></defs><polygon points="-5.9,636.1 10.3,548.0 26.2,471.1 41.9,404.0 57.3,345.6 72.5,294.7 87.6,250.3 102.5,211.7 117.2,178.1 131.9,148.9 146.5,123.6 161.1,101.7 175.6,82.9 190.1,66.7 204.6,52.9 219.0,41.2 233.5,31.5 247.9,23.5 262.4,17.2 276.8,12.4 291.2,9.1 305.6,7.1 320.0,6.4 334.4,7.1 348.8,9.1 363.2,12.4 377.6,17.2 392.1,23.5 406.5,31.5 421.0,41.2 435.4,52.9 449.9,66.7 464.4,82.9 478.9,101.7 493.5,123.6 508.1,148.9 522.8,178.1 537.5,211.7 552.4,250.3 567.5,294.7 582.7,345.6 598.1,404.0 613.8,471.1 629.7,548.0 645.9,636.1 592.5,640.0 581.6,555.9 570.3,479.3 558.7,412.6 547.0,354.5 535.0,304.0 522.8,260.1 510.5,222.0 498.1,189.0 485.5,160.4 473.0,135.7 460.3,114.4 447.6,96.2 434.9,80.6 422.2,67.4 409.4,56.3 396.7,47.1 383.9,39.6 371.2,33.6 358.4,29.1 345.6,25.9 332.8,24.0 320.0,23.4 307.2,24.0 294.4,25.9 281.6,29.1 268.8,33.6 256.1,39.6 243.3,47.1 230.6,56.3 217.8,67.4 205.1,80.6 192.4,96.2 179.7,114.4 167.0,135.7 154.5,160.4 141.9,189.0 129.5,222.0 117.2,260.1 105.0,304.0 93.0,354.5 81.3,412.6 69.7,479.3 58.4,555.9 47.5,640.0" fill="url(#steel)"/><polygon points="-5.9,636.1 10.3,548.0 26.2,471.1 41.9,404.0 57.3,345.6 72.5,294.7 87.6,250.3 102.5,211.7 117.2,178.1 131.9,148.9 146.5,123.6 161.1,101.7 175.6,82.9 190.1,66.7 204.6,52.9 219.0,41.2 233.5,31.5 247.9,23.5 262.4,17.2 276.8,12.4 291.2,9.1 305.6,7.1 320.0,6.4 334.4,7.1 348.8,9.1 363.2,12.4 377.6,17.2 392.1,23.5 406.5,31.5 421.0,41.2 435.4,52.9 449.9,66.7 464.4,82.9 478.9,101.7 493.5,123.6 508.1,148.9 522.8,178.1 537.5,211.7 552.4,250.3 567.5,294.7 582.7,345.6 598.1,404.0 613.8,471.1 629.7,548.0 645.9,636.1 619.2,640.0 605.6,551.9 592.0,475.2 578.4,408.3 564.8,350.1 551.2,299.4 537.6,255.2 524.0,216.9 510.4,183.5 496.8,154.6 483.2,129.6 469.6,108.1 456.0,89.5 442.4,73.6 428.8,60.1 415.2,48.7 401.6,39.3 388.0,31.5 374.4,25.4 360.8,20.8 347.2,17.5 333.6,15.5 320.0,14.9 306.4,15.5 292.8,17.5 279.2,20.8 265.6,25.4 252.0,31.5 238.4,39.3 224.8,48.7 211.2,60.1 197.6,73.6 184.0,89.5 170.4,108.1 156.8,129.6 143.2,154.6 129.6,183.5 116.0,216.9 102.4,255.2 88.8,299.4 75.2,350.1 61.6,408.3 48.0,475.2 34.4,551.9 20.8,640.0" fill="#fff" opacity=".28"/></svg>
+  <svg class="town" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="#0a1024"><rect x="0" y="138" width="54" height="62"/><rect x="-2" y="135" width="58" height="5"/><rect x="58" y="152" width="40" height="48"/><path d="M55 152L78.0 134L101 152Z"/><rect x="146" y="130" width="46" height="70"/><rect x="144" y="127" width="50" height="5"/><rect x="196" y="148" width="38" height="52"/><path d="M193 148L215.0 131L237 148Z"/><rect x="238" y="122" width="60" height="78"/><rect x="236" y="119" width="64" height="5"/><rect x="302" y="150" width="40" height="50"/><path d="M299 150L322.0 132L345 150Z"/><rect x="346" y="134" width="52" height="66"/><rect x="344" y="131" width="56" height="5"/><rect x="402" y="146" width="38" height="54"/><path d="M399 146L421.0 129L443 146Z"/><rect x="444" y="128" width="54" height="72"/><rect x="442" y="125" width="58" height="5"/><rect x="502" y="152" width="38" height="48"/><path d="M499 152L521.0 135L543 152Z"/><rect x="652" y="136" width="50" height="64"/><rect x="650" y="133" width="54" height="5"/><rect x="706" y="150" width="40" height="50"/><path d="M703 150L726.0 132L749 150Z"/><rect x="750" y="130" width="50" height="70"/><rect x="748" y="127" width="54" height="5"/><path d="M104 200V92H108L121 2L134 92H138V200Z"/><path d="M119-10h4v8h6v4h-6v10h-4V2h-6v-4h6z"/>
+<path d="M566 200L576 92H624L634 200Z"/><path d="M572 94Q600 50 628 94Z"/><rect x="556" y="136" width="88" height="6"/></g>
+<g fill="#ffc845"><rect x="12" y="178" width="8" height="13"/><rect x="32" y="152" width="8" height="13"/><rect x="32" y="178" width="8" height="13"/><rect x="67" y="166" width="8" height="13"/><rect x="82" y="166" width="8" height="13"/><rect x="156" y="144" width="8" height="13"/><rect x="156" y="170" width="8" height="13"/><rect x="174" y="170" width="8" height="13"/><rect x="204" y="162" width="8" height="13"/><rect x="219" y="162" width="8" height="13"/><rect x="251" y="162" width="8" height="13"/><rect x="274" y="136" width="8" height="13"/><rect x="274" y="162" width="8" height="13"/><rect x="311" y="164" width="8" height="13"/><rect x="326" y="164" width="8" height="13"/><rect x="357" y="148" width="8" height="13"/><rect x="357" y="174" width="8" height="13"/><rect x="377" y="174" width="8" height="13"/><rect x="410" y="160" width="8" height="13"/><rect x="425" y="160" width="8" height="13"/><rect x="456" y="168" width="8" height="13"/><rect x="476" y="142" width="8" height="13"/><rect x="476" y="168" width="8" height="13"/><rect x="510" y="166" width="8" height="13"/><rect x="525" y="166" width="8" height="13"/><rect x="663" y="150" width="8" height="13"/><rect x="663" y="176" width="8" height="13"/><rect x="682" y="176" width="8" height="13"/><rect x="715" y="164" width="8" height="13"/><rect x="730" y="164" width="8" height="13"/><rect x="761" y="170" width="8" height="13"/><rect x="780" y="144" width="8" height="13"/><rect x="780" y="170" width="8" height="13"/><rect x="594" y="112" width="12" height="16"/><rect x="584" y="156" width="10" height="16"/><rect x="606" y="156" width="10" height="16"/><path d="M116 130a5 5 0 0 1 10 0v20h-10z"/></g>
+<g transform="translate(600 88)"><g class="sails" fill="#31406e"><g transform="rotate(0)"><path d="M-2 0V-74H2V0Z"/><path d="M2-72H17V-20H2Z" opacity=".8"/></g><g transform="rotate(90)"><path d="M-2 0V-74H2V0Z"/><path d="M2-72H17V-20H2Z" opacity=".8"/></g><g transform="rotate(180)"><path d="M-2 0V-74H2V0Z"/><path d="M2-72H17V-20H2Z" opacity=".8"/></g><g transform="rotate(270)"><path d="M-2 0V-74H2V0Z"/><path d="M2-72H17V-20H2Z" opacity=".8"/></g></g><circle r="5" fill="#ffc845"/></g></svg>
+  <div class="sign">
+    <h1><span class="tour">Tour de</span> <span class="grav">Gravois</span></h1>
+    <p>New Year's Day 2027, south St. Louis</p>
   </div>
+  <svg class="river" viewBox="0 0 1600 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path class="w1" d="M0 14q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0V140H0Z" fill="#fff"/><path class="w2" d="M0 28q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0V140H0Z" fill="#1e62c8"/><path class="w1" d="M0 64q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0V140H0Z" fill="#fff"/><path class="w2" d="M0 78q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0q50 -14 100 0t100 0V140H0Z" fill="#c8102e"/></svg>
+  <svg class="seal" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#ffc845"/><g fill="#1e4fa8"><path d="M0-40C12-22 14-8 6 8H-6C-14-8-12-22 0-40Z"/><path d="M9 8C9-8 17-23 30-21C43-19 42 0 29 3C32-6 25-10 20-4C17 0 16 5 16 8Z"/><path d="M-9 8C-9-8-17-23-30-21C-43-19-42 0-29 3C-32-6-25-10-20-4C-17 0-16 5-16 8Z"/><rect x="-19" y="10" width="38" height="6" rx="2"/><path d="M-5 18H5C6 27 4 32 0 38C-4 32-6 27-5 18Z"/><path d="M8 18C10 25 16 28 23 24C20 34 8 33 7 18Z"/><path d="M-8 18C-10 25-16 28-23 24C-20 34-8 33-7 18Z"/></g></svg>
 </header>
-<div class="dots" aria-hidden="true"></div>
+
+<nav aria-label="Page"><a href="#checkin">Check in</a><a href="#bars">Bars</a><a href="#photos">Photos</a></nav>
 
 <main class="wrap">
   <form id="checkin" novalidate>
@@ -50,14 +62,29 @@
     <p class="fine">Anyone with the link can see what you post. You can delete your own posts from this phone.</p>
   </form>
 
-  <section aria-label="The route so far">
-    <p id="tally"></p>
-    <div id="route"></div>
-  </section>
+  <div class="right">
+    <section id="bars" aria-labelledby="barsH">
+      <h2 id="barsH">Where to next?</h2>
+      <p class="lede">Bars along Gravois, in street order. Tap one for details.</p>
+      <p class="end">Toward downtown</p>
+      <div id="barlist"></div>
+      <p class="end">Toward Sappington</p>
+      <p class="fine">Hours are usual Friday hours from online listings. Today's a holiday, so call before you walk in.</p>
+    </section>
+
+    <section id="photos" aria-labelledby="photosH">
+      <h2 id="photosH">The tour so far</h2>
+      <p id="tally"></p>
+      <div id="route"></div>
+    </section>
+  </div>
 </main>
 
 <a href="#checkin" id="jump" hidden>Check in</a>
+<canvas id="party" aria-hidden="true"></canvas>
 <dialog id="viewer" aria-label="Photo"><img id="big" alt=""><p id="cap"></p><button type="button" id="close">Close</button></dialog>
-<script src="app.js"></script>
+<script src="fireworks.js?v=2"></script>
+<script src="bars.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
