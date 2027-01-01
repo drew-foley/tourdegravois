@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tour de Gravois</title>
+<meta name="description" content="New Year's Day 2027. One street, a lot of bars, starting at Syberg's.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd60a">
+<meta property="og:title" content="Tour de Gravois">
+<meta property="og:description" content="New Year's Day 2027. One street, a lot of bars. Check in and add your photos.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Tour de <span>Gravois</span></h1>
+    <p>New Year's Day 2027. We start at Syberg's and see where the street takes us.</p>
+  </div>
+</header>
+<div class="dots" aria-hidden="true"></div>
+
+<main class="wrap">
+  <form id="checkin" novalidate>
+    <h2>Check in</h2>
+
+    <input type="file" id="files" accept="image/*" multiple class="sr">
+    <label for="files" class="pick">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span id="pickText">Add photos</span>
+    </label>
+    <div id="previews" class="previews"></div>
+
+    <label class="field" for="bar">Which bar?</label>
+    <input type="text" id="bar" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="next">
+    <div id="chips" class="chips"></div>
+
+    <label class="field" for="name">Your name</label>
+    <input type="text" id="name" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="next">
+
+    <label class="field" for="note">What happened? <small>optional</small></label>
+    <textarea id="note" rows="2" maxlength="280"></textarea>
+
+    <button id="send" type="submit">Check in</button>
+    <p id="status" role="status"></p>
+    <p class="fine">Anyone with the link can see what you post. You can delete your own posts from this phone.</p>
+  </form>
+
+  <section aria-label="The route so far">
+    <p id="tally"></p>
+    <div id="route"></div>
+  </section>
+</main>
+
+<a href="#checkin" id="jump" hidden>Check in</a>
+<dialog id="viewer" aria-label="Photo"><img id="big" alt=""><p id="cap"></p><button type="button" id="close">Close</button></dialog>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "tourdegravois",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": { "directory": "../docs" },
+  "d1_databases": [{ "binding": "DB", "database_name": "tourdegravois", "database_id": "e7b0eb8a-f67f-44e8-ace3-b61a4e0be511" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "70127", "simple": { "limit": 100, "period": 60 } }]
+}

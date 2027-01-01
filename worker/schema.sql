@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS posts (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, bar TEXT NOT NULL, note TEXT NOT NULL,
+  owner TEXT NOT NULL, created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS photos (
+  id TEXT PRIMARY KEY, post_id TEXT NOT NULL, w INTEGER NOT NULL, h INTEGER NOT NULL,
+  bytes INTEGER NOT NULL, created_at INTEGER NOT NULL
+);
+-- Image data lives apart from photo metadata so listing the feed stays cheap.
+CREATE TABLE IF NOT EXISTS blobs (id TEXT PRIMARY KEY, b64 TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL);
+INSERT OR IGNORE INTO meta VALUES ('version', 1), ('bytes', 0);
