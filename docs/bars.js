@@ -1,6 +1,7 @@
 // Ordered along Gravois from the downtown end to the Sappington end.
 // mi = approximate distance from Syberg's; negative is southwest.
 const BARS = [
+  { name: "Friendly's", at: '3503 Roger Pl', mi: 3.3, hours: '11 AM to 1:30 AM, some listings say 1 AM', tel: '314-771-2040', about: 'Sports bar and grill in Tower Grove, a few blocks off Gravois.' },
   { name: 'Sports Zone Bevo', at: '4600 Gravois Ave', mi: 2.5, hours: 'Open until 1:30 AM', about: 'Sports bar with TVs, keno and darts.' },
   { name: "Tim's Chrome Bar", at: '4736 Gravois Ave', mi: 2.3, hours: "9 AM to 1 AM, listed for New Year's Day", about: 'Plain storefront outside, psychedelic lounge inside. Steps from the Bevo Mill windmill.' },
   { name: 'The Heavy Anchor', at: '5226 Gravois Ave', mi: 2.1, hours: '5 PM to 1:30 AM', about: 'Dive bar and music venue. Its owners are reportedly closing up January 9, so this may be last call.' },
